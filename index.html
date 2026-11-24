@@ -461,7 +461,7 @@ tr:hover td{background:#fbeff0}
 .doc::after{content:"MASA Pest Control Pakistan · info@masapestcontrol.org.pk · sales@masapestcontrol.org.pk · operations@masapestcontrol.org.pk · +92 332 2333391 · masapestcontrol.org.pk";display:block;margin-top:26px;border-top:2px solid var(--r);padding-top:6px;font-size:10.5px;color:#666;text-align:center}
 .mnb{display:none}
 @media (max-width:760px){.mnb{display:inline-block!important;background:var(--r)!important;color:#fff!important;border:0!important}#nav{display:none;width:100%}#nav.open{display:flex;flex-direction:column;width:100%}#nav.open button{width:100%}.cards{grid-template-columns:1fr 1fr}}
-@page{margin:14mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font-size:9px;color:#777}}
+
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+CSSX+'</style>');
 document.documentElement.style.setProperty('--logo','url('+LOGO+')');
@@ -512,7 +512,7 @@ enhance();
 /* ===== v6: official letterhead, fixed watermark and footer, signature order, new phone, futuristic animation ===== */
 CO.ph='0304-5249065 / 0332-2333391';
 const CSS6=`
-@page{size:A4;margin:0}
+
 #lh{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;font-family:Arial,Helvetica,sans-serif;color:#222}
 #lh .top{position:absolute;top:0;left:0;right:0;height:3mm;background:#d71920}
 #lh .hd{position:absolute;top:8mm;left:14mm;right:14mm;height:26mm;display:flex;align-items:center;justify-content:space-between}
@@ -584,7 +584,7 @@ h4{break-after:avoid;page-break-after:avoid}
 tr{break-inside:avoid;page-break-inside:avoid}
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+CSS7+'</style>');
-</script><style>@page{size:A4 portrait;margin:48mm 16mm 32mm 16mm}@media print{.doc{padding:0!important;margin:0!important}#lh{display:block!important}}</style><script>
+</script><script>
 /* ===== v8: clean A4 print system (letterhead fixed, content flows between header and footer) ===== */
 [...document.querySelectorAll('style')].forEach(s=>{if(s.textContent.includes('margin:48mm 16mm 32mm 16mm'))s.remove()});
 document.head.insertAdjacentHTML('beforeend',`<style id="print8">
@@ -599,7 +599,7 @@ document.head.insertAdjacentHTML('beforeend',`<style id="print8">
  #pr table.pg{width:210mm;border-collapse:collapse;table-layout:fixed}
  #pr table.pg>thead>tr>td,#pr table.pg>tfoot>tr>td,#pr table.pg>tbody>tr>td{padding:0 14mm!important;border:0!important;background:none!important}
  #pr table.pg>thead{display:table-header-group}#pr table.pg>tfoot{display:table-footer-group}
- #pr .hsp{height:44mm}#pr .fsp{height:30mm}
+ #pr .hsp{height:42mm}#pr .fsp{height:22mm}
  #pr table table{table-layout:auto}
  #pr table{background:none!important}
  #pr tr{break-inside:avoid;page-break-inside:avoid}
@@ -615,5 +615,56 @@ window.print=function(){document.querySelectorAll('#pr .doc').forEach(d=>{
   if(d.querySelector(':scope>table.pg'))return;
   d.innerHTML=`<table class="pg"><thead><tr><td><div class="hsp"></div></td></tr></thead><tfoot><tr><td><div class="fsp"></div></td></tr></tfoot><tbody><tr><td>${d.innerHTML}</td></tr></tbody></table>`});
 return _prev8.call(window)};
+
+</script><script>
+/* ===== v9: professional document templates ===== */
+document.head.insertAdjacentHTML('beforeend',`<style id="doc9">
+.doc{font-family:Arial,Helvetica,sans-serif;color:#1d1d1d;line-height:1.45}
+.doc th{position:static!important}
+.dtl{text-align:center;font-size:17pt;font-weight:700;letter-spacing:.14em;color:#C8102E;margin:1mm 0 4mm}
+.doc .kv{width:100%;border-collapse:collapse;margin-bottom:3mm}
+.doc .kv th{width:19%;text-align:left;background:#faf1f1!important;color:#5b3a3f!important;padding:5px 8px;font-size:9pt;font-weight:700;border-bottom:1px solid #fff}
+.doc .kv td{width:31%;padding:5px 8px;font-size:9.5pt;border-bottom:1px solid #ececec}
+.sec{margin:5mm 0 2mm;padding-left:8px;border-left:4px solid #C8102E;font-weight:700;font-size:10.5pt;text-transform:uppercase;letter-spacing:.05em}
+.doc .items{width:100%;border-collapse:collapse}
+.doc .items th{background:#C8102E!important;color:#fff!important;padding:6px 8px;font-size:9pt;text-align:left}
+.doc .items td{padding:6px 8px;border-bottom:1px solid #e3e3e3;font-size:9.5pt}
+.doc .items .r{text-align:right}.doc .items small{color:#666}
+.doc .items tr.tot td{font-weight:600}.doc .items tr.grand td{background:#faf1f1;font-weight:700;font-size:11pt;color:#8e0b20;border-top:2px solid #C8102E}
+.words{border:1px solid #C8102E;padding:6px 10px;margin:3mm 0;font-size:9.5pt}
+.doc ul.scope,.doc ol.terms{margin:0;padding-left:18px;font-size:9.5pt;line-height:1.55}
+.doc p.intro{font-size:9.5pt;margin:0 0 3mm}
+.lines{border-bottom:1px solid #999;height:7mm}
+</style>`);
+const calc=j=>{const sub=j.price*j.nvis,dsc=sub*(j.disc||0)/100,net=sub-dsc,tx=net*j.tax/100;return{sub,dsc,net,tx,tot:net+tx}};
+const site=j=>esc([j.addr,j.city].filter(Boolean).join(', '))+(j.area?' · '+esc(j.area)+' sq ft':'');
+const dtl=t=>`<div class="dtl">${t}</div>`,sec=t=>`<div class="sec">${t}</div>`;
+const kv=r=>`<table class="kv">${r.map(x=>`<tr>${x.map(([k,v])=>`<th>${k}</th><td>${v}</td>`).join('')}</tr>`).join('')}</table>`;
+const sgn=(a,b,ia,ib)=>`<div class="sig"><div>${ia?`<img src="${ia}" style="height:60px"><br>`:''}${a}</div><div>${ib?`<img src="${ib}" style="height:60px"><br>`:''}${b}</div></div>`;
+const MASA='For MASA Pest Control Pakistan',CLI='Client signature & date';
+const items9=j=>{const c=calc(j);return`<table class="items"><tr><th>Description</th><th class="r">Visits</th><th>Frequency</th><th class="r">Rate / visit</th><th class="r">Amount</th></tr><tr><td>${esc(j.svc)}<br><small>${j.dur} months service period</small></td><td class="r">${j.nvis}</td><td>${j.freq}</td><td class="r">${fmt(j.price)}</td><td class="r">${fmt(c.sub)}</td></tr>${j.disc?`<tr class="tot"><td colspan="4" class="r">Discount (${j.disc}%)</td><td class="r">- ${fmt(c.dsc)}</td></tr>`:''}<tr class="tot"><td colspan="4" class="r">Sales tax (${j.tax}%)</td><td class="r">${fmt(c.tx)}</td></tr><tr class="grand"><td colspan="4" class="r">TOTAL (PKR)</td><td class="r">${fmt(c.tot)}</td></tr></table><div class="words">Amount in words: <b>${words(Math.round(c.tot))} rupees only</b></div>`};
+const scope9=j=>`<ul class="scope">${(SCOPE[j.svc]||[]).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const notes9=j=>j.notes?sec('Special notes')+`<p class="intro">${esc(j.notes).replace(/\n/g,'<br>')}</p>`:'';
+D.q=j=>`<div class="doc">${dtl('QUOTATION')}${kv([[['Quotation No.',j.qno],['Date',j.date]],[['Prepared for',esc(j.client)],['Valid until',addD(j.date,15)]],[['Phone',esc(j.phone)],['Email',esc(j.email)||'-']],[['Site address',site(j)],['Service',esc(j.svc)]]])}<p class="intro">Dear ${esc(j.client)}, thank you for your interest in MASA Pest Control Pakistan. We are pleased to submit our quotation for the services described below.</p>${sec('Scope of work – '+esc(j.svc))}${scope9(j)}${sec('Price')}${items9(j)}${notes9(j)}${sec('Terms & conditions')}<ol class="terms"><li>This quotation is valid for 15 days from the date of issue.</li><li>All prices are in Pakistani Rupees (PKR); applicable sales tax is shown above.</li><li>Payment is due as agreed, before the start of service, against our invoice.</li><li>The client will provide access to the premises on the scheduled dates.</li><li>Re-service is free of charge within the contract period if pest activity persists.</li><li>Only registered products are used, applied by trained technicians, and safe for people, pets and food areas when used as directed.</li></ol>${sgn(MASA,CLI)}</div>`;
+D.c=j=>`<div class="doc">${dtl('SERVICE CONTRACT')}${kv([[['Contract No.',j.cno],['Date',j.date]],[['Quotation ref.',j.qno||'-'],['Start date',j.start]],[['Service',esc(j.svc)],['Duration',j.dur+' months']],[['Visits',j.nvis+' ('+j.freq+')'],['Contract value',fmt(calc(j).tot)]]])}${sec('Parties')}${kv([[['Service provider',CO.name+', '+CO.addr],['Client',esc(j.client)]],[['Provider phone',CO.ph],['Client phone',esc(j.phone)]],[['Provider email','info@masapestcontrol.org.pk'],['Client site',site(j)]]])}${sec('Scope of work')}${scope9(j)}${sec('Contract value')}${items9(j)}${notes9(j)}${sec('Terms & conditions')}<ol class="terms"><li>${CO.name} will provide ${esc(j.svc)} at the client's site for ${j.dur} months, with ${j.nvis} visit(s), ${String(j.freq).toLowerCase()}, starting ${j.start}.</li><li>The total contract value is ${fmt(calc(j).tot)} including sales tax, payable as agreed.</li><li>A Service Order Report (SOR) will be issued after every completed visit.</li><li>Registered products will be applied safely for people, pets and food areas.</li><li>Either party may end this contract with 15 days written notice.</li><li>Disputes will be settled by mutual discussion, then under the laws of Pakistan.</li></ol>${S.visits.some(v=>v.jid==j.id)?sec('Visit schedule')+tbl(['#','Date','Status'],S.visits.filter(v=>v.jid==j.id).map((v,i)=>`<tr><td>${i+1}</td><td>${v.date}</td><td>${v.status}</td></tr>`)):''}${sgn(MASA,CLI)}</div>`;
+D.s=j=>`<div class="doc">${dtl('SERVICE ORDER')}${kv([[['Service Order No.',j.sno],['Date',j.date]],[['Contract No.',j.cno||'-'],['Quotation ref.',j.qno||'-']],[['Client',esc(j.client)],['Phone',esc(j.phone)]],[['Site address',site(j)],['Technicians',esc(j.techs)||'To be assigned']],[['Service',esc(j.svc)],['Frequency',j.freq+' · '+j.nvis+' visits']]])}${sec('Products / chemicals per visit')}${tbl(['Product','Quantity','Unit'],(j.prods||[]).map(p=>`<tr><td>${esc(p.n)}</td><td>${p.q}</td><td>${p.u}</td></tr>`))}${sec('Visit schedule')}${tbl(['#','Date','Status'],S.visits.filter(v=>v.jid==j.id).map((v,i)=>`<tr><td>${i+1}</td><td>${v.date}</td><td>${v.status}</td></tr>`))}${sec('Job notes')}<div class="lines"></div><div class="lines"></div>${sgn(MASA,CLI)}</div>`;
+D.r=v=>{const j=jb(v.jid)||{},ch=S.chems.filter(c=>c.vid==v.id);return`<div class="doc">${dtl('SERVICE ORDER REPORT (SOR)')}${kv([[['SOR No.',v.rno||'-'],['Service date',v.date]],[['Contract No.',v.cno||'-'],['Service',esc(v.svc)]],[['Client',esc(v.client)],['Technicians',esc(j.techs)||'-']],[['Site address',site(j)],['Time in / out',v.tin+' – '+v.tout]],[['Service time',v.mins+' min ('+(v.mins/60).toFixed(2)+' h)'],['Client rating',stars(v.rate)]]])}${sec('Chemicals used')}${tbl(['Product','Quantity'],ch.map(c=>`<tr><td>${esc(c.chem)}</td><td>${c.qty} ${c.unit}</td></tr>`))}${v.others?sec('Other materials used')+`<p class="intro">${esc(v.others).replace(/\n/g,'<br>')}</p>`:''}${sec('Remarks')}<p class="intro">${esc(v.remarks).replace(/\n/g,'<br>')||'-'}</p>${sgn(MASA+' (Technician)',CLI,v.sigt,v.sigc)}</div>`};
+D.i=i=>{const j=jb(i.jid)||{};return`<div class="doc">${dtl('INVOICE')}${kv([[['Invoice No.',i.ino],['Date',i.date]],[['Contract No.',i.cno],['Status',i.status.toUpperCase()]],[['Billed to',esc(i.client)],['Phone',esc(i.phone)]],[['Area',esc(i.area)],['Billing type',i.type]]])}${sec('Invoice details')}<table class="items"><tr><th>Description</th><th class="r">Contract value</th><th class="r">Amount invoiced</th></tr><tr><td>${esc(j.svc||'Pest control service')}<br><small>${j.nvis||''} visits · ${j.freq||''}</small></td><td class="r">${j.price?fmt(calc(j).tot):'-'}</td><td class="r">${fmt(i.amount)}</td></tr><tr class="grand"><td colspan="2" class="r">AMOUNT DUE (PKR)</td><td class="r">${fmt(i.amount)}</td></tr></table><div class="words">Amount in words: <b>${words(Math.round(i.amount))} rupees only</b></div><p class="intro">Please make payment to ${CO.name} on receipt of this invoice. Thank you for your business.</p>${sgn(MASA,'Received by (client) & date')}</div>`};
+document.head.insertAdjacentHTML('beforeend',`<style id="doc9b">
+@media print{#pr .sig{margin-top:10px!important}#pr .sig>div{min-height:27mm!important}}
+.doc .kv th,.doc .kv td{padding:4px 8px!important}
+.sec{margin:4mm 0 1.5mm!important}
+.doc ol.terms,.doc ul.scope{line-height:1.45!important}
+</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style id="doc9c">
+@media print{
+ #pr .wrap{max-height:none!important;overflow:visible!important}
+ #pr .sig>div{min-height:25mm!important}
+}
+.doc .wrap th{background:#C8102E!important;color:#fff!important;font-size:9pt;padding:5px 8px!important}
+.doc .wrap td{padding:4px 8px!important;font-size:9.5pt}
+.doc .wrap tr:nth-child(even) td{background:#fbf6f6!important}
+</style>`);
+document.head.insertAdjacentHTML('beforeend','<style id="doc9d">@media print{#pr .sec{break-after:avoid;page-break-after:avoid}}</style>');
 
 </script></body></html>
